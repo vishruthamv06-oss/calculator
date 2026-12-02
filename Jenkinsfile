@@ -33,7 +33,7 @@ pipeline {
             steps {
                 echo 'Running SonarQube Analysis'
 
-                withSonarQubeEnv('SonarQube-local') {
+                withSonarQubeEnv('SonarQube-Local') {
                     bat 'mvn sonar:sonar -Dsonar.projectKey=Jenkins-Calculator'
                 }
             }
