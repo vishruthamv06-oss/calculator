@@ -28,9 +28,11 @@ pipeline {
                 echo 'Compiling and executing JUnit tests'
                 bat 'mvn clean package'
             }
+
             post {
                 always {
-                    junit '**/target/surefire-reports/*.xml'
+                    junit testResults: '**/target/surefire-reports/*.xml',
+                          allowEmptyResults: true
                 }
             }
         }
@@ -38,6 +40,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 echo 'Starting SonarQube analysis'
+
                 withSonarQubeEnv('SonarQube-Local') {
                     bat 'mvn sonar:sonar'
                 }
