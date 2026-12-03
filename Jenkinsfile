@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -7,6 +8,7 @@ pipeline {
     }
 
     stages {
+
         stage('SCM Synchronization') {
             steps {
                 echo 'Fetching source code from GitHub'
@@ -47,6 +49,7 @@ pipeline {
         success {
             echo 'Build and SonarQube analysis completed!'
         }
+
         failure {
             echo 'Pipeline failed. Check Console Output.'
         }
